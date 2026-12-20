@@ -32,6 +32,7 @@ public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> 
     @Query("""
             select count(m) from ChatMessage m
             where m.readAt is null and m.sender.id <> :userId
+              and m.request.status in (com.ecoswap.exchange.entity.ExchangeRequestStatus.ACCEPTED, com.ecoswap.exchange.entity.ExchangeRequestStatus.COMPLETED)
               and (m.request.requester.id = :userId or m.request.item.owner.id = :userId)
             """)
     long countUnreadFor(@Param("userId") Long userId);

@@ -11,25 +11,44 @@ EcoSwap is a free, campus-only web application that helps university students gi
 
 ```text
 .
-├── app/                          # [Reserved] EcoSwap source code (Java 21, Spring Boot 3.5, MySQL, Thymeleaf)
-└── docs/                         # Project management & engineering documentation
-    ├── 01-proposal/              # Team roles, proposal summary, deliverables checklist
-    ├── 02-backlog/               # Product backlog & user stories
-    ├── 03-risk-management/       # Risk assessment form & risk response matrix
-    ├── 04-sprints/               # Sprint reviews & retrospectives (Sprint 1–3)
-    ├── 05-research-and-testing/  # Student survey & usability testing records
-    └── 06-meeting-notes/         # Weekly meeting minutes
+├── src/                          # EcoSwap application source code & automated tests
+│   ├── main/java/com/ecoswap/    # Spring Boot 3.5 backend (Java 21)
+│   ├── main/resources/           # Flyway migrations, Thymeleaf templates, CSS/JS, Leaflet
+│   └── test/                     # Unit & integration tests (38 tests)
+├── scripts/                      # Local run & database setup scripts
+├── documentation/                # Technical docs, API specs, ERD, screenshots & wireframes
+├── docs/                         # WIX2002 project management & process documentation
+│   ├── 01-proposal/              # Team roles, proposal, Week 4 deliverables checklist
+│   ├── 02-backlog/               # Initial requirements list & product backlog
+│   ├── 03-risk-management/       # Risk assessment form & risk response matrix
+│   ├── 04-sprints/               # Sprint reviews & retrospectives (Sprint 1–3)
+│   ├── 05-research-and-testing/  # Student survey CSV (50 responses)
+│   └── 06-meeting-notes/         # Weekly meeting minutes template
+├── .mvn/wrapper/                 # Maven Wrapper configuration (Maven 3.9.11)
+├── Dockerfile                    # Production container image
+├── render.yaml                   # Render deployment blueprint
+└── pom.xml                       # Maven build configuration
 ```
 
 ---
 
-## Technology Stack (Implemented Product)
+## Technology Stack
 
 - **Backend**: Java 21, Spring Boot 3.5 (MVC, Security, Data JPA/Hibernate, Validation, Mail)
 - **Database**: MySQL 8 with Flyway schema migrations
 - **Frontend**: Thymeleaf, HTML5, CSS3, Vanilla JS (ES modules)
 - **Maps**: OpenStreetMap + Leaflet
-- **Testing & Deployment**: Maven, JUnit 5 & Mockito (35 automated tests), Docker
+- **Testing & Deployment**: Maven, JUnit 5 & Mockito, Docker, Render
+
+---
+
+## Quick Start
+
+1. Set up MySQL 8 and configure environment variables (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, etc. — see `documentation/INSTALLATION_GUIDE.md`).
+2. Run locally:
+   - **macOS / Linux**: `./scripts/run-local.sh` (or `./mvnw spring-boot:run`)
+   - **Windows**: `Start EcoSwap.bat` (or `.\mvnw.cmd spring-boot:run`)
+3. Run tests: `./mvnw clean verify`
 
 ---
 
@@ -45,9 +64,3 @@ EcoSwap is a free, campus-only web application that helps university students gi
 | **Content & Visual** | PENG YI | Proposal infographic, report layout, Upcycling content |
 | **Video Team** | Wasim, MUJAHID | Filming, editing, subtitling, final project video |
 | **Documentation & Quality** | BIAN HONGZHAO | Final report compilation, walkthrough testing, retrospective records |
-
----
-
-## For Developers: How to Upload Source Code
-
-Please place the EcoSwap source code inside the `app/` directory (e.g., `app/src/`, `app/pom.xml`, `app/Dockerfile`) and push to this repository.
