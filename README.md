@@ -23,7 +23,8 @@ EcoSwap is a free, campus-only web application that helps university students gi
 │   ├── 03-risk-management/       # Risk assessment form & risk response matrix
 │   ├── 04-sprints/               # Sprint reviews & retrospectives (Sprint 1–3)
 │   ├── 05-research-and-testing/  # Student survey CSV (50 responses)
-│   └── 06-meeting-notes/         # Weekly meeting minutes template
+│   ├── 06-meeting-notes/         # Weekly meeting minutes template
+│   └── final-submission-package/ # Final submission package v3 (renamed DOCX/PDF/XLSX/PNG)
 ├── .mvn/wrapper/                 # Maven Wrapper configuration (Maven 3.9.11)
 ├── Dockerfile                    # Production container image
 ├── render.yaml                   # Render deployment blueprint
